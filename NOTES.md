@@ -1,6 +1,6 @@
 # Notes
 
-Setup on a fresh checkout: run `npm install` (the hook needs ESLint) and have `uv` installed (the server starts with `uvx`).
+Setup on a fresh checkout: run `npm install` (the hook needs ESLint) and have `uv` installed (the server starts with `uvx`). Accept the workspace trust prompt, or the permission rule is ignored.
 
 ## Server
 I connected the `fetch` server at project scope (`.mcp.json`), so Claude can look up API documentation while working on this project. It needs no key. The permission rule allows only `mcp__fetch__fetch`. I used it to check how Express 4 handles errors; the first page it returned was for Express 5, so the version is worth checking.
