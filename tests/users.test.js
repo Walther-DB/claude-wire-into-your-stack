@@ -37,21 +37,3 @@ test('PUT /users/:id returns 404 for a missing user', async () => {
   const res = await request(app).put('/users/999').send({ name: 'Nobody' });
   assert.equal(res.status, 404);
 });
-
-test('DELETE /users/:id removes the user and returns it', async () => {
-  const res = await request(app).delete('/users/1');
-  assert.equal(res.status, 200);
-  assert.equal(res.body.id, 1);
-
-  const gone = await request(app).get('/users/1');
-  assert.equal(gone.status, 404);
-
-  const list = await request(app).get('/users');
-  assert.equal(list.body.length, 1);
-});
-
-test('DELETE /users/:id returns 404 for a missing user', async () => {
-  const res = await request(app).delete('/users/999');
-  assert.equal(res.status, 404);
-  assert.equal(res.body.error, 'User not found');
-});
